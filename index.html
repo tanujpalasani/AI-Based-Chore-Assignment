@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ChoreMaster</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-placeholder">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h2>AI ChoreMaster</h2>
+            <button id="sidebarToggle" class="btn btn-icon">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" onclick="document.querySelector('.header').scrollIntoView({ behavior: 'smooth' })"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+            <a href="#" onclick="document.getElementById('choresList').scrollIntoView({ behavior: 'smooth' })"><i class="fas fa-tasks"></i> <span>Chores</span></a>
+            <a href="#" onclick="document.getElementById('familyMembersList').scrollIntoView({ behavior: 'smooth' })"><i class="fas fa-users"></i> <span>Family</span></a>
+            <a href="#" onclick="document.getElementById('statsContent').scrollIntoView({ behavior: 'smooth' })"><i class="fas fa-chart-pie"></i> <span>Statistics</span></a>
+        </div>
+        <div class="sidebar-footer">
+            <div id="userInfo" class="user-info"></div>
+            <button id="themeToggle" class="btn btn-theme">
+                <i class="fas fa-moon"></i> <span>Dark Mode</span>
+            </button>
+            <button onclick="logout()" class="btn btn-logout">
+                <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Stats Cards at Top -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                <div class="stat-info">
+                    <h3>Total Chores</h3>
+                    <p id="totalChoresStat">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3>Completed</h3>
+                    <p id="completedChoresStat">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h3>Pending</h3>
+                    <p id="pendingChoresStat">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3>Members</h3>
+                    <p id="membersStat">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-container">
+            <div class="header">
+                <h1><i class="fas fa-robot"></i> AI ChoreMaster</h1>
+                <p>Organize household tasks with AI assistance</p>
+            </div>
+
+            <div class="container">
+                <div>
+                    <!-- Family Members Section -->
+                    <div class="card">
+                        <h2><i class="fas fa-users"></i> Family Members</h2>
+                        <div class="input-group">
+                            <input type="text" id="familyMemberInput" placeholder="Enter name">
+                            <button onclick="addFamilyMember()"><i class="fas fa-plus"></i> Add</button>
+                        </div>
+                        <div id="familyMembersList">
+                            <!-- Family members will be listed here -->
+                        </div>
+                        <div id="emptyFamilyState" class="empty-state">
+                            <i class="fas fa-users"></i>
+                            <p>Add family members to assign chores</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Card -->
+                    <div class="card">
+                        <h2><i class="fas fa-chart-pie"></i> Statistics</h2>
+                        <div id="statsContent">
+                            <!-- Stats will be shown here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Chores Section -->
+                    <div class="card">
+                        <h2><i class="fas fa-plus-circle"></i> Add New Chore</h2>
+                        <input type="text" id="choreNameInput" placeholder="What needs to be done?">
+                        <select id="assignedToSelect">
+                            <option value="">Who should do this?</option>
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                        <div class="input-group">
+                            <input type="date" id="dueDateInput">
+                            <button onclick="addChore()" class="btn-success"><i class="fas fa-plus"></i> Add Chore</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2><i class="fas fa-tasks"></i> Active Chores</h2>
+                        <div id="choresList">
+                            <!-- Chores will be listed here -->
+                        </div>
+                        <div id="emptyChoresState" class="empty-state">
+                            <i class="fas fa-clipboard-check"></i>
+                            <p>No chores yet. Add some above!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2><i class="fas fa-check-double"></i> Completed Chores</h2>
+                        <div id="completedChoresList">
+                            <!-- Completed chores will be listed here -->
+                        </div>
+                        <div id="emptyCompletedState" class="empty-state">
+                            <i class="fas fa-thumbs-up"></i>
+                            <p>Completed chores will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Chatbot Interface -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> HomeTask Assistant</h3>
+            <button id="closeChatbot" class="btn btn-icon">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <!-- Messages will appear here -->
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbotInput" placeholder="Ask me anything...">
+            <button id="sendChatMessage" class="btn btn-icon">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    <button id="openChatbot" class="chatbot-toggle">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <script src="sidebar.js"></script>
+    <script src="chatBot.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        }
+
+        
+    </script>
+    
+</body>
+</html>
